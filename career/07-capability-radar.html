@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 产品岗 · 七维能力查缺补漏与雷达图（2026-12-15）</title>
+<style>
+  :root{
+    --bg:#f6f8fb; --card:#ffffff; --ink:#0f172a; --muted:#64748b; --line:#e2e8f0;
+    --blue:#2563eb; --blue-soft:#eff6ff; --orange:#f59e0b; --orange-soft:#fffbeb;
+    --green:#059669; --red:#dc2626;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+    line-height:1.65;font-size:15px;}
+  a{color:var(--blue);text-decoration:none;}
+  a:hover{text-decoration:underline;}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 22px 70px;}
+  header.hero{background:linear-gradient(135deg,#0f172a 0%,#1e3a8a 60%,#2563eb 100%);color:#fff;padding:46px 0 38px;margin-bottom:26px;}
+  .hero .wrap{padding-bottom:0;}
+  .eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.75;margin-bottom:8px;}
+  h1{font-size:30px;line-height:1.3;margin:0 0 10px;font-weight:800;}
+  .sub{opacity:.9;max-width:840px;font-size:15px;}
+  .chips{margin-top:16px;display:flex;flex-wrap:wrap;gap:8px;}
+  .chip{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);padding:4px 11px;border-radius:999px;font-size:12.5px;}
+  .grid{display:grid;gap:18px;}
+  .g2{grid-template-columns:1.05fr .95fr;}
+  .g3{grid-template-columns:repeat(3,1fr);}
+  @media(max-width:900px){.g2,.g3{grid-template-columns:1fr;}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;box-shadow:0 2px 10px rgba(15,23,42,.04);}
+  h2{font-size:21px;margin:34px 0 14px;display:flex;align-items:center;gap:10px;}
+  h2 .num{display:inline-flex;width:28px;height:28px;border-radius:8px;background:var(--blue);color:#fff;font-size:14px;align-items:center;justify-content:center;font-weight:700;flex:none;}
+  h3{font-size:16px;margin:0 0 8px;}
+  .muted{color:var(--muted);font-size:13px;}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;}
+  .stat .label{font-size:13px;color:var(--muted);}
+  .stat .big{font-size:30px;font-weight:800;line-height:1.2;margin-top:4px;}
+  .stat .big small{font-size:14px;color:var(--muted);font-weight:500;}
+  .stat .delta{font-size:12.5px;margin-top:4px;color:var(--muted);}
+  .role-switch{display:flex;gap:8px;margin-bottom:10px;}
+  .role-btn{border:1px solid var(--line);background:#fff;color:var(--ink);padding:7px 14px;border-radius:10px;cursor:pointer;font-size:13.5px;font-weight:600;}
+  .role-btn.active{background:var(--blue);border-color:var(--blue);color:#fff;}
+  .radar-card{position:relative;}
+  .radar-card svg{width:100%;height:auto;display:block;}
+  .legend{display:flex;gap:18px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin-top:6px;justify-content:center;}
+  .legend i{display:inline-block;width:22px;height:0;border-top:2.5px solid var(--blue);vertical-align:middle;margin-right:6px;}
+  .legend i.dash{border-top:2px dashed var(--orange);}
+  .dimlist{display:flex;flex-direction:column;gap:10px;}
+  .dimrow{border:1px solid var(--line);border-radius:12px;padding:11px 13px;cursor:pointer;transition:.15s;background:#fff;}
+  .dimrow:hover{border-color:#93c5fd;box-shadow:0 2px 8px rgba(37,99,235,.08);}
+  .dimrow .top{display:flex;justify-content:space-between;gap:8px;font-weight:700;font-size:14px;}
+  .dimrow .score{color:var(--blue);white-space:nowrap;}
+  .bar{height:7px;background:#eef2ff;border-radius:99px;margin-top:7px;position:relative;overflow:hidden;}
+  .bar > span{position:absolute;left:0;top:0;bottom:0;background:var(--blue);border-radius:99px;}
+  .bar > em{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--orange);}
+  .dimcard{margin-top:14px;}
+  .dimcard.flash{box-shadow:0 0 0 3px rgba(37,99,235,.28),0 2px 10px rgba(15,23,42,.04);}
+  .dimhead{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;}
+  .scoreline{font-size:13px;color:var(--muted);}
+  .scoreline b{color:var(--blue);font-size:18px;}
+  .kv{margin-top:10px;display:grid;grid-template-columns:92px 1fr;gap:6px 12px;font-size:13.5px;}
+  .kv dt{color:var(--muted);margin:0;}
+  .kv dd{margin:0;}
+  .tag{display:inline-block;padding:1px 8px;border-radius:6px;font-size:12px;font-weight:600;}
+  .tag.gap{background:#fef2f2;color:#b91c1c;}
+  .tag.ev{background:#ecfdf5;color:#047857;}
+  table{border-collapse:collapse;width:100%;font-size:13px;}
+  th,td{border-bottom:1px solid var(--line);padding:9px 8px;text-align:left;vertical-align:top;}
+  th{background:#f8fafc;font-size:12.5px;color:#475569;}
+  tbody tr:last-child td{border-bottom:none;}
+  .tablewrap{overflow-x:auto;}
+  .pill{display:inline-block;background:var(--blue-soft);color:#1d4ed8;border-radius:6px;padding:1px 7px;font-size:12px;margin:0 4px 4px 0;}
+  .pill.orange{background:var(--orange-soft);color:#b45309;}
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+  @media(max-width:820px){.two-col{grid-template-columns:1fr;}}
+  ul.tight{margin:6px 0 0;padding-left:20px;}
+  ul.tight li{margin:4px 0;}
+  .phase{border-left:3px solid var(--blue);padding-left:14px;margin-bottom:16px;}
+  .phase h4{margin:0 0 6px;font-size:15px;}
+  .phase .meta{font-size:12px;color:var(--muted);}
+  .quote{border-left:3px solid var(--orange);background:var(--orange-soft);padding:10px 14px;border-radius:0 8px 8px 0;font-size:13.5px;margin:12px 0;}
+  .footer{margin-top:44px;border-top:1px solid var(--line);padding-top:18px;font-size:13px;color:var(--muted);}
+  .footer a{margin-right:14px;}
+  .tiny{font-size:12px;color:var(--muted);}
+  @media print{
+    body{background:#fff;}
+    header.hero{background:#0f172a !important;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+    .card,.stat{box-shadow:none;}
+    .role-switch{display:none;}
+  }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Capability Gap Report · 2026-12-15</div>
+    <h1>AI 产品岗 · 七维能力查缺补漏与雷达图</h1>
+    <p class="sub">依据美团 AI 产品面试实录 6 问拆解能力项，对照本人 GitHub 仓库可核验材料（sbu / jutoutai-portfolio / kg）逐项对账。评分是「保守证据基线」，不是能力上限；没有证据的地方明确写缺口。</p>
+    <div class="chips">
+      <span class="chip">6 个面试问题</span>
+      <span class="chip">7 个能力维度</span>
+      <span class="chip">2 套岗位权重</span>
+      <span class="chip">证据分级 A/B/C/D</span>
+      <span class="chip">90 天补强计划</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <!-- 总览 -->
+  <div class="grid g3">
+    <div class="stat">
+      <div class="role-switch" id="roleSwitch"></div>
+      <div class="label">加权自评（<span id="roleName">AI 产品经理</span>）</div>
+      <div class="big"><span id="weightedNow">–</span> <small>/ 5 · <span id="weightedNow100">–</span> 分</small></div>
+      <div class="delta">目标线 <b id="weightedTarget">–</b> / 5（<span id="weightedTarget100">–</span> 分）</div>
+    </div>
+    <div class="stat">
+      <div class="label">最强项（证据最足）</div>
+      <div class="big" style="font-size:21px" id="topDim">–</div>
+      <div class="delta" id="topDimWhy">–</div>
+    </div>
+    <div class="stat">
+      <div class="label">最该先补的短板</div>
+      <div class="big" style="font-size:21px" id="lowDim">–</div>
+      <div class="delta" id="lowDimWhy">–</div>
+    </div>
+  </div>
+
+  <!-- 雷达 -->
+  <h2><span class="num">1</span>能力雷达与岗位权重</h2>
+  <div class="grid g2">
+    <div class="card radar-card">
+      <div id="radar"></div>
+      <div class="legend">
+        <span><i></i>当前自评（证据基线）</span>
+        <span><i class="dash"></i>目标线（校招可辩护）</span>
+      </div>
+      <p class="tiny" style="text-align:center;margin:8px 0 0">点击右侧任一维度，跳到对应明细。</p>
+    </div>
+    <div class="card">
+      <div class="dimlist" id="dimList"></div>
+      <div class="tablewrap" style="margin-top:14px">
+        <table id="weightTable">
+          <thead><tr><th>维度</th><th>权重</th><th>自评</th><th>目标</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- 七维明细 -->
+  <h2><span class="num">2</span>七维查缺明细</h2>
+  <div id="dimCards"></div>
+
+  <!-- 面试 QA 映射 -->
+  <h2><span class="num">3</span>面试 6 问 → 能力维度映射</h2>
+  <div class="card tablewrap">
+    <table>
+      <thead><tr><th>#</th><th>面试问题</th><th>在测什么</th><th>主维度</th><th>你的证据</th><th>主要缺口</th></tr></thead>
+      <tbody>
+        <tr><td>Q1</td><td>为什么要做评测？区分于传统功能产品？</td><td>评测是给不可控输出建迭代系统，不是 QA 挑错；对齐标准 + 迭代可归因</td><td>数据评测与上线</td><td>年画证据支持率/未决项/发布门禁；旅行硬约束违规率等指标</td><td>只有指标定义与门禁设计，没有跑过批的评测报告</td></tr>
+        <tr><td>Q2</td><td>指标提升但用户数据没改善，会不会过拟合？</td><td>结构化归因：分布 → 集中度 → 线上验证；懂离线在线对齐</td><td>数据评测与上线</td><td>按作品分组防泄漏设计；20 个冻结场景分组</td><td>无线上/AB 经验；缺「无线上数据时」答法</td></tr>
+        <tr><td>Q3</td><td>评测集怎么构建？有安全性考量吗？</td><td>发布前/后两条线 + 安全独立一条线；边界极端、专家 Golden Set</td><td>数据评测与上线</td><td>旅行 20 场景覆盖同名地点/闭馆/跨城/冲突/超时/修订</td><td>无安全评测子集；无标注一致性与仲裁</td></tr>
+        <tr><td>Q4</td><td>主 Agent 是把 Sub-Agent 当 Tool 用吗？怎么保证严格按步骤？</td><td>分清 Sub-Agent / Tool；Prompt / 工具描述 / 工程 Harness / 产品设计四层约束</td><td>项目实战与细节深挖</td><td>六阶段状态机、每阶段落盘、重启恢复、七态 ToolResult、预算；剧投台幂等+版本校验+试运行</td><td>没做过运行时动态调度；需明确「固定编排工作流」</td></tr>
+        <tr><td>Q5</td><td>训练数据是算法准备还是产品？产品参与后训练多少？</td><td>产品/算法边界；产品定义「好数据」并参与 review 与 Reward 设计 review</td><td>数据评测与上线</td><td>年画证据标准；剧投台 CPA/ROAS 口径；数据质量/标签运营原型（自述）</td><td>缺真实标注规范落地（一致性、返工率、对模型的影响）</td></tr>
+        <tr><td>Q6</td><td>最近有看到不错的 C 端 AI 产品吗？</td><td>产品判断：讲机制而不是泛泛夸；对壁垒与趋势有自己的观点</td><td>方法论-判断力与趋势</td><td>无成文竞品分析（只有面试口述）</td><td>缺 3 张产品观察卡 + 成文观点与反例</td></tr>
+      </tbody>
+    </table>
+    <p class="tiny" style="margin:10px 4px 0">每题 60–90 秒答题骨架（结论句 + 三点框架 + 我的例子 + 边界反思）见仓库 <a href="https://github.com/wintubi/sbu/blob/main/career/01-interview-qa-map.md" target="_blank" rel="noopener">01-interview-qa-map.md</a>。</p>
+  </div>
+
+  <!-- 技能与经历更新 -->
+  <h2><span class="num">4</span>本轮「技能 + 经历」更新摘要</h2>
+  <div class="two-col">
+    <div class="card">
+      <h3>技能清单 v1.0（改了什么）</h3>
+      <ul class="tight">
+        <li><b>收紧</b>：「独立开发 / 全链路评测已落地」→「AI 辅助完成本地切片 / 指标与门禁设计 / 本地回放验证」。</li>
+        <li><b>新增</b>：Agent 工程约束（Harness：状态机、幂等、版本校验、预算、失败降级）——有 60+47+57/46 项测试与验收可指证。</li>
+        <li><b>新增</b>：评测体系设计（指标、证据支持、未决项、发布门禁）。</li>
+        <li><b>降级</b>：Neo4j / PaddleOCR / 微调 → 移到「了解 / 学习记录」，不写成实战。</li>
+        <li><b>待补</b>：线上评测与 AB、ROI / 单位经济、跨团队协作 → 列入 90 天计划。</li>
+      </ul>
+      <p class="tiny" style="margin-top:10px">完整矩阵与简历四行写法：<a href="https://github.com/wintubi/sbu/blob/main/career/03-skills-matrix.md" target="_blank" rel="noopener">03-skills-matrix.md</a></p>
+    </div>
+    <div class="card">
+      <h3>个人经历档案（新增 / 补证）</h3>
+      <ul class="tight">
+        <li><b>剧投台</b>（2026.11）：57 Node + 46 浏览器验收，0 外部请求；本地模拟，无真实投放。</li>
+        <li><b>行程判官回放切片</b>（2026.11.07）：20 场景、60 pytest；验收含「2 failed → 修复 → 60 passed」。</li>
+        <li><b>年画审核切片</b>（2026.11.08）：47 pytest、三状态轴、不可变版本、发布门禁。</li>
+        <li><b>更早</b>：多 Agent 旅行助手（2026.1–2）、年画历史研究（2026.3–5）、kg 脚手架、2024 高教杯数学建模。</li>
+        <li><b>待补证</b>：数据质量/标签运营 Figma 原型、内部团队软件功能 STAR、年画历史指标原始文件。</li>
+      </ul>
+      <p class="tiny" style="margin-top:10px">事实卡与 60 秒 STAR：<a href="https://github.com/wintubi/sbu/blob/main/career/04-experience-archive.md" target="_blank" rel="noopener">04-experience-archive.md</a></p>
+    </div>
+  </div>
+  <div class="quote"><b>简历禁写：</b>独立开发 XX 平台 · 全链路评测已落地 · 打通高德/大模型 API 线上可用 · 提升 ROI 30% · 精通 Neo4j/PaddleOCR/微调。面试官一追问就会穿帮，改成「能指到证据的表述」。</div>
+
+  <!-- 90 天计划 -->
+  <h2><span class="num">5</span>90 天补强计划（按面试价值排序）</h2>
+  <div class="card">
+    <div class="phase">
+      <h4>阶段一 · 0–14 天：止血，把现有作品讲圆</h4>
+      <div class="meta">对应：数据评测、项目实战、商业 ROI、Vibe Coding</div>
+      <div style="margin-top:6px">
+        <span class="pill">20–30 条冻结评测集 v0.1</span><span class="pill">baseline vs 改进两份评测报告</span><span class="pill">项目事实卡 + 3 个追问</span><span class="pill">10 条安全评测用例</span><span class="pill">价值假设 + 成本结构 + ROI 公式</span><span class="pill">10 分钟复现 + 现场改需求演练</span>
+      </div>
+    </div>
+    <div class="phase">
+      <h4>阶段二 · 15–30 天：接真东西</h4>
+      <div class="meta">对应：AI 落地、ROI、方法论、协作</div>
+      <div style="margin-top:6px">
+        <span class="pill orange">接 1 个真实模型/工具（记录延迟/成本/失败率）</span><span class="pill orange">3–5 个用户访谈 + 1 个被证伪的假设</span><span class="pill orange">3 张产品观察卡（含反例）</span><span class="pill orange">1 页协作 SOP + 1 个真实跨团队 STAR</span><span class="pill orange">过拟合排查清单 + 离线-在线对齐表</span>
+      </div>
+    </div>
+    <div class="phase">
+      <h4>阶段三 · 31–60 天：把方法写成自己的</h4>
+      <div class="meta">对应：方法论、数据评测、协作、Vibe Coding</div>
+      <div style="margin-top:6px">
+        <span class="pill">3 篇 800 字 memo（评测驱动/确定性边界/体验与壁垒）</span><span class="pill">风险登记 + 里程碑</span><span class="pill">标注规范 + 10% 双人抽检 + 仲裁</span><span class="pill">CI + 3 条命令 README</span><span class="pill">AI 修改日志 ≥5 条</span>
+      </div>
+    </div>
+    <div class="phase" style="margin-bottom:0">
+      <h4>阶段四 · 61–90 天：作品集与投递</h4>
+      <div class="meta">对应：全部</div>
+      <div style="margin-top:6px">
+        <span class="pill">旗舰项目 3 分钟 demo + 架构图</span><span class="pill">简历 v2 / 作品集首页</span><span class="pill">按岗位切换雷达权重</span><span class="pill">3 次模拟面试</span><span class="pill">按新证据重打分</span>
+      </div>
+    </div>
+    <p class="tiny" style="margin-top:4px">完整任务表（含验收标准）：<a href="https://github.com/wintubi/sbu/blob/main/career/05-90-day-plan.md" target="_blank" rel="noopener">05-90-day-plan.md</a></p>
+  </div>
+
+  <div class="footer">
+    <b>配套文件：</b>
+    <a href="https://github.com/wintubi/sbu/blob/main/career/README.md" target="_blank" rel="noopener">README</a>
+    <a href="https://github.com/wintubi/sbu/blob/main/career/01-interview-qa-map.md" target="_blank" rel="noopener">01 面试QA拆解</a>
+    <a href="https://github.com/wintubi/sbu/blob/main/career/02-capability-gap-report.md" target="_blank" rel="noopener">02 查缺报告</a>
+    <a href="https://github.com/wintubi/sbu/blob/main/career/03-skills-matrix.md" target="_blank" rel="noopener">03 技能清单</a>
+    <a href="https://github.com/wintubi/sbu/blob/main/career/04-experience-archive.md" target="_blank" rel="noopener">04 经历档案</a>
+    <a href="https://github.com/wintubi/sbu/blob/main/career/05-90-day-plan.md" target="_blank" rel="noopener">05 90天计划</a>
+    <a href="https://github.com/wintubi/sbu/blob/main/career/06-radar-data.json" target="_blank" rel="noopener">06 雷达数据</a>
+    <div style="margin-top:8px" class="tiny">证据分级：A 代码/验收可见 · B 文档设计 · C 自述待补证 · D 计划。评分口径：1 未接触 / 2 有认知 / 3 有可核验实践 / 4 独立负责并有可验证结果 / 5 能定标准带人。</div>
+  </div>
+</div>
+
+<script id="radarData" type="application/json">{
+  "meta": {
+    "title": "AI 产品岗 · 七维能力雷达",
+    "date": "2026-12-15",
+    "scale": [1, 5],
+    "calibration": "保守证据基线：只按 GitHub 仓库中可核验的产出打分；1=未接触，2=有认知，3=有可核验实践，4=独立负责并有可验证结果，5=能定标准带人。",
+    "source": "https://github.com/wintubi/sbu/tree/main/career"
+  },
+  "dimensions": [
+    {
+      "id": "project",
+      "name": "项目实战与细节深挖",
+      "short": "项目实战",
+      "score": 3.0,
+      "target": 4.0,
+      "judge": "项目有规格、有测试、有验收，但缺一页事实卡与真实结果",
+      "evidence": "剧投台 57 Node + 46 浏览器验收；行程判官 60 pytest + 20 场景；年画审核切片 47 pytest；验收记录含失败→修复过程",
+      "gap": "所有结果都是测试通过数；个人贡献边界分散；缺真实质量指标"
+    },
+    {
+      "id": "landing",
+      "name": "AI 产品落地能力",
+      "short": "AI 落地",
+      "score": 3.0,
+      "target": 4.0,
+      "judge": "切片能力强，但停在 replay，没有真实模型/工具与用户试用",
+      "evidence": "六阶段状态机、幂等/乐观锁、事务回滚、预算上限、失败不伪装成功、明确非目标",
+      "gap": "未接真实 provider；无用户访谈；缺上线/灰度/回滚方案与成本数据"
+    },
+    {
+      "id": "methodology",
+      "name": "AI 产品方法论-判断力与趋势认知",
+      "short": "方法论",
+      "score": 2.5,
+      "target": 3.5,
+      "judge": "能讲评测/Harness 框架，但缺成文观点与竞品跟踪",
+      "evidence": "Q1/Q2/Q4 的结构化答题框架；区分事实/假设/待补证；体验与壁垒的初步判断",
+      "gap": "缺 3 篇方法 memo；缺 3 张产品观察卡；无趋势跟踪机制与反例分析"
+    },
+    {
+      "id": "eval",
+      "name": "数据评测与上线",
+      "short": "数据评测",
+      "score": 2.5,
+      "target": 4.0,
+      "judge": "指标定义和门禁设计不错，但没跑过一次完整评测",
+      "evidence": "年画：证据支持率/未决项/发布门禁；旅行：有效任务完成率/硬约束违规率/修复有效率/延迟成本；按作品分组防泄漏设计",
+      "gap": "无评测集 manifest 与评测报告；无安全评测集；无 badcase 回流；无离线-在线对齐表与线上数据"
+    },
+    {
+      "id": "roi",
+      "name": "商业价值与 ROI 经营思维",
+      "short": "商业 ROI",
+      "score": 1.5,
+      "target": 3.0,
+      "judge": "有预算/规则/利润优化底子，但没有成本与价值测算",
+      "evidence": "剧投台预算核对与 CPA/ROAS 口径；数学建模期望利润最大化（0-1 规划/鲁棒优化）",
+      "gap": "无单任务成本；无价值公式；无优先级框架；无商业闭环论证"
+    },
+    {
+      "id": "collab",
+      "name": "项目管理与跨团队协作",
+      "short": "项目管理",
+      "score": 2.5,
+      "target": 3.5,
+      "judge": "有规格驱动和独立评审，但都是个人+AI，缺真实协作案例",
+      "evidence": "proposal/design/specs/tasks/decision-memo/code-review；验收证据链；版本冲突与变更控制",
+      "gap": "无真实跨团队 STAR；缺协作 SOP；缺里程碑/风险登记；缺向上沟通"
+    },
+    {
+      "id": "vibe",
+      "name": "Vibe Coding 实战能力",
+      "short": "Vibe Coding",
+      "score": 3.0,
+      "target": 4.0,
+      "judge": "能借 AI 产出有测试的完整切片，缺现场可解释/可修改证据",
+      "evidence": "FastAPI/Pydantic/SQLite 切片 + pytest 60/47；Node 57 + Playwright 46；失败修复记录",
+      "gap": "缺 10 分钟复现与现场改需求演练；提交粒度粗；缺 AI 修改日志；需能当场解释关键逻辑"
+    }
+  ],
+  "roles": [
+    {
+      "id": "pm",
+      "name": "AI 产品经理",
+      "weights": {
+        "project": 0.2,
+        "landing": 0.2,
+        "methodology": 0.15,
+        "eval": 0.15,
+        "roi": 0.15,
+        "collab": 0.1,
+        "vibe": 0.05
+      }
+    },
+    {
+      "id": "aipm",
+      "name": "AI 项目经理",
+      "weights": {
+        "project": 0.15,
+        "landing": 0.15,
+        "methodology": 0.1,
+        "eval": 0.15,
+        "roi": 0.15,
+        "collab": 0.2,
+        "vibe": 0.1
+      }
+    }
+  ]
+}
+</script>
+<script>
+(function(){
+  const data = JSON.parse(document.getElementById('radarData').textContent);
+  const dims = data.dimensions;
+  const roles = data.roles;
+  const byId = {}; dims.forEach(d=>byId[d.id]=d);
+  let activeRole = roles[0];
+
+  // ---------- role switch ----------
+  const sw = document.getElementById('roleSwitch');
+  roles.forEach((r,i)=>{
+    const b=document.createElement('button');
+    b.className='role-btn'+(i===0?' active':'');
+    b.textContent=r.name; b.dataset.role=r.id;
+    b.onclick=()=>{activeRole=r;document.querySelectorAll('.role-btn').forEach(x=>x.classList.toggle('active',x===b));updateRole();};
+    sw.appendChild(b);
+  });
+
+  function wavg(weights, key){
+    return dims.reduce((s,d)=>s+(weights[d.id]||0)*d[key],0);
+  }
+  function updateRole(){
+    const w=activeRole.weights;
+    const now=wavg(w,'score'), tgt=wavg(w,'target');
+    document.getElementById('roleName').textContent=activeRole.name;
+    document.getElementById('weightedNow').textContent=now.toFixed(2);
+    document.getElementById('weightedTarget').textContent=tgt.toFixed(2);
+    document.getElementById('weightedNow100').textContent=(now/5*100).toFixed(1);
+    document.getElementById('weightedTarget100').textContent=(tgt/5*100).toFixed(1);
+    const tb=document.querySelector('#weightTable tbody'); tb.innerHTML='';
+    dims.forEach(d=>{
+      const tr=document.createElement('tr');
+      tr.innerHTML=`<td>${d.short}</td><td>${Math.round((w[d.id]||0)*100)}%</td><td>${d.score.toFixed(1)}</td><td>${d.target.toFixed(1)}</td>`;
+      tb.appendChild(tr);
+    });
+    // recolor dimlist weight hint
+    document.querySelectorAll('.dimrow').forEach(el=>{
+      const id=el.dataset.id, d=byId[id];
+      el.querySelector('.w').textContent='权重 '+Math.round((w[id]||0)*100)+'%';
+    });
+  }
+
+  // ---------- top / bottom dims ----------
+  const sorted=[...dims].sort((a,b)=>b.score-a.score);
+  document.getElementById('topDim').textContent=sorted[0].name+' · '+sorted[0].score.toFixed(1);
+  document.getElementById('topDimWhy').textContent=sorted[0].judge;
+  const low=[...dims].sort((a,b)=>a.score-b.score)[0];
+  document.getElementById('lowDim').textContent=low.name+' · '+low.score.toFixed(1);
+  document.getElementById('lowDimWhy').textContent=low.judge;
+
+  // ---------- radar SVG ----------
+  const W=620,H=560,cx=310,cy=270,R=185,N=dims.length;
+  const ang=i=>(-Math.PI/2)+(2*Math.PI*i)/N;
+  const pt=(i,r)=>[cx+r*Math.cos(ang(i)),cy+r*Math.sin(ang(i))];
+  let svg=`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="七维能力雷达图">`;
+  // grid rings
+  for(let ring=1;ring<=5;ring++){
+    const r=R*ring/5;
+    let pts=[];
+    for(let i=0;i<N;i++){const [x,y]=pt(i,r);pts.push(x.toFixed(1)+','+y.toFixed(1));}
+    svg+=`<polygon points="${pts.join(' ')}" fill="none" stroke="#e2e8f0" stroke-width="${ring===5?1.2:0.8}"/>`;
+    const [lx,ly]=pt(0,r);
+    svg+=`<text x="${lx+6}" y="${ly+4}" font-size="10" fill="#94a3b8">${ring}</text>`;
+  }
+  // axes
+  for(let i=0;i<N;i++){
+    const [x,y]=pt(i,R);
+    svg+=`<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="#e2e8f0" stroke-width="1"/>`;
+  }
+  function poly(vals,fill,stroke,dash,width){
+    let pts=[];
+    for(let i=0;i<N;i++){const [x,y]=pt(i,R*vals[i]/5);pts.push(x.toFixed(1)+','+y.toFixed(1));}
+    return `<polygon points="${pts.join(' ')}" fill="${fill}" stroke="${stroke}" stroke-width="${width}" ${dash?'stroke-dasharray="6 5"':''} stroke-linejoin="round"/>`;
+  }
+  svg+=poly(dims.map(d=>d.target),'rgba(245,158,11,.07)','#f59e0b',true,2);
+  svg+=poly(dims.map(d=>d.score),'rgba(37,99,235,.18)','#2563eb',false,2.5);
+  // labels + dots
+  const anchors=['middle','start','start','start','start','end','end'];
+  for(let i=0;i<N;i++){
+    const d=dims[i];
+    const [px,py]=pt(i,R*d.score/5);
+    svg+=`<circle cx="${px}" cy="${py}" r="4" fill="#2563eb" stroke="#fff" stroke-width="1.5"/>`;
+    svg+=`<text x="${px}" y="${py - 10}" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1d4ed8">${d.score.toFixed(1)}</text>`;
+    const [lx,ly]=pt(i,R+34);
+    const a=ang(i);
+    let dx=lx, dy=ly+4;
+    let anchor='middle';
+    if(Math.abs(Math.cos(a))>0.35){anchor=Math.cos(a)>0?'start':'end'; dx+=Math.cos(a)>0?4:-4;}
+    svg+=`<text x="${dx}" y="${dy}" text-anchor="${anchor}" font-size="13.5" fill="#0f172a" font-weight="600">${d.short}</text>`;
+  }
+  svg+=`</svg>`;
+  document.getElementById('radar').innerHTML=svg;
+
+  // ---------- dim list ----------
+  const list=document.getElementById('dimList');
+  dims.forEach(d=>{
+    const el=document.createElement('div');
+    el.className='dimrow'; el.dataset.id=d.id;
+    el.innerHTML=`<div class="top"><span>${d.name}</span><span class="score">${d.score.toFixed(1)} <span class="muted" style="font-weight:400">/ ${d.target.toFixed(1)}</span></span></div>
+      <div class="bar"><span style="width:${d.score/5*100}%"></span><em style="left:${d.target/5*100}%"></em></div>
+      <div class="muted" style="font-size:12px;margin-top:5px"><span class="w"></span> · ${d.judge}</div>`;
+    el.onclick=()=>{
+      const card=document.getElementById('dim-'+d.id);
+      card.scrollIntoView({behavior:'smooth',block:'center'});
+      card.classList.add('flash'); setTimeout(()=>card.classList.remove('flash'),1400);
+    };
+    list.appendChild(el);
+  });
+
+  // ---------- dim cards ----------
+  const cards=document.getElementById('dimCards');
+  dims.forEach((d,i)=>{
+    const el=document.createElement('div');
+    el.className='card dimcard'; el.id='dim-'+d.id;
+    el.innerHTML=`
+      <div class="dimhead">
+        <h3>${i+1}. ${d.name}</h3>
+        <div class="scoreline">自评 <b>${d.score.toFixed(1)}</b> / 5 · 目标 ${d.target.toFixed(1)} · 差距 ${(d.target-d.score).toFixed(1)}</div>
+      </div>
+      <div class="bar" style="margin-top:2px"><span style="width:${d.score/5*100}%"></span><em style="left:${d.target/5*100}%"></em></div>
+      <dl class="kv">
+        <dt>一句话判断</dt><dd>${d.judge}</dd>
+        <dt><span class="tag ev">现有证据</span></dt><dd>${d.evidence}</dd>
+        <dt><span class="tag gap">缺口</span></dt><dd>${d.gap}</dd>
+      </dl>`;
+    cards.appendChild(el);
+  });
+
+  updateRole();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 580" width="640" height="580" role="img" aria-label="AI 产品岗七维能力雷达图">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="320" y="34" text-anchor="middle" font-size="19" font-weight="700" fill="#0f172a" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif">AI 产品岗 · 七维能力雷达（2026-12-15）</text>
+<polygon points="320.0,247.0 349.7,261.3 357.0,293.5 336.5,319.2 303.5,319.2 283.0,293.5 290.3,261.3" fill="none" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="326.0" y="251.0" font-size="10" fill="#94a3b8" font-family="sans-serif">1</text>
+<polygon points="320.0,209.0 379.4,237.6 394.1,301.9 353.0,353.5 287.0,353.5 245.9,301.9 260.6,237.6" fill="none" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="326.0" y="213.0" font-size="10" fill="#94a3b8" font-family="sans-serif">2</text>
+<polygon points="320.0,171.0 409.1,213.9 431.1,310.4 369.5,387.7 270.5,387.7 208.9,310.4 230.9,213.9" fill="none" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="326.0" y="175.0" font-size="10" fill="#94a3b8" font-family="sans-serif">3</text>
+<polygon points="320.0,133.0 438.8,190.2 468.2,318.8 386.0,421.9 254.0,421.9 171.8,318.8 201.2,190.2" fill="none" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="326.0" y="137.0" font-size="10" fill="#94a3b8" font-family="sans-serif">4</text>
+<polygon points="320.0,95.0 468.5,166.5 505.2,327.3 402.4,456.2 237.6,456.2 134.8,327.3 171.5,166.5" fill="none" stroke="#e2e8f0" stroke-width="1.2"/>
+<text x="326.0" y="99.0" font-size="10" fill="#94a3b8" font-family="sans-serif">5</text>
+<line x1="320" y1="285" x2="320.0" y2="95.0" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="320" y1="285" x2="468.5" y2="166.5" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="320" y1="285" x2="505.2" y2="327.3" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="320" y1="285" x2="402.4" y2="456.2" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="320" y1="285" x2="237.6" y2="456.2" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="320" y1="285" x2="134.8" y2="327.3" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="320" y1="285" x2="171.5" y2="166.5" stroke="#e2e8f0" stroke-width="1"/>
+<polygon points="320.0,133.0 438.8,190.2 449.7,314.6 386.0,421.9 270.5,387.7 190.3,314.6 201.2,190.2" fill="rgba(245,158,11,0.07)" stroke="#f59e0b" stroke-width="2" stroke-dasharray="6 5" stroke-linejoin="round"/>
+<polygon points="320.0,171.0 409.1,213.9 412.6,306.1 361.2,370.6 295.3,336.4 227.4,306.1 230.9,213.9" fill="rgba(37,99,235,0.18)" stroke="#2563eb" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="320.0" cy="171.0" r="4" fill="#2563eb" stroke="#ffffff" stroke-width="1.5"/>
+<text x="320.0" y="161.0" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1d4ed8" font-family="sans-serif">3.0</text>
+<text x="320.0" y="65.0" text-anchor="middle" font-size="13.5" font-weight="600" fill="#0f172a" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif">项目实战</text>
+<circle cx="409.1" cy="213.9" r="4" fill="#2563eb" stroke="#ffffff" stroke-width="1.5"/>
+<text x="409.1" y="203.9" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1d4ed8" font-family="sans-serif">3.0</text>
+<text x="499.1" y="149.3" text-anchor="start" font-size="13.5" font-weight="600" fill="#0f172a" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif">AI 落地</text>
+<circle cx="412.6" cy="306.1" r="4" fill="#2563eb" stroke="#ffffff" stroke-width="1.5"/>
+<text x="412.6" y="296.1" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1d4ed8" font-family="sans-serif">2.5</text>
+<text x="542.4" y="338.8" text-anchor="start" font-size="13.5" font-weight="600" fill="#0f172a" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif">方法论</text>
+<circle cx="361.2" cy="370.6" r="4" fill="#2563eb" stroke="#ffffff" stroke-width="1.5"/>
+<text x="361.2" y="360.6" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1d4ed8" font-family="sans-serif">2.5</text>
+<text x="421.2" y="490.8" text-anchor="start" font-size="13.5" font-weight="600" fill="#0f172a" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif">数据评测</text>
+<circle cx="295.3" cy="336.4" r="4" fill="#2563eb" stroke="#ffffff" stroke-width="1.5"/>
+<text x="295.3" y="326.4" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1d4ed8" font-family="sans-serif">1.5</text>
+<text x="218.8" y="490.8" text-anchor="end" font-size="13.5" font-weight="600" fill="#0f172a" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif">商业 ROI</text>
+<circle cx="227.4" cy="306.1" r="4" fill="#2563eb" stroke="#ffffff" stroke-width="1.5"/>
+<text x="227.4" y="296.1" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1d4ed8" font-family="sans-serif">2.5</text>
+<text x="97.6" y="338.8" text-anchor="end" font-size="13.5" font-weight="600" fill="#0f172a" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif">项目管理</text>
+<circle cx="230.9" cy="213.9" r="4" fill="#2563eb" stroke="#ffffff" stroke-width="1.5"/>
+<text x="230.9" y="203.9" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1d4ed8" font-family="sans-serif">3.0</text>
+<text x="140.9" y="149.3" text-anchor="end" font-size="13.5" font-weight="600" fill="#0f172a" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif">Vibe Coding</text>
+<line x1="196" y1="552" x2="224" y2="552" stroke="#2563eb" stroke-width="2.5"/>
+<text x="230" y="556" font-size="12" fill="#475569" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif">当前自评（证据基线）</text>
+<line x1="376" y1="552" x2="404" y2="552" stroke="#f59e0b" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="410" y="556" font-size="12" fill="#475569" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif">目标线（校招可辩护）</text>
+</svg>

@@ -1,0 +1,109 @@
+{
+  "meta": {
+    "title": "AI 产品岗 · 七维能力雷达",
+    "date": "2026-12-15",
+    "scale": [1, 5],
+    "calibration": "保守证据基线：只按 GitHub 仓库中可核验的产出打分；1=未接触，2=有认知，3=有可核验实践，4=独立负责并有可验证结果，5=能定标准带人。",
+    "source": "https://github.com/wintubi/sbu/tree/main/career"
+  },
+  "dimensions": [
+    {
+      "id": "project",
+      "name": "项目实战与细节深挖",
+      "short": "项目实战",
+      "score": 3.0,
+      "target": 4.0,
+      "judge": "项目有规格、有测试、有验收，但缺一页事实卡与真实结果",
+      "evidence": "剧投台 57 Node + 46 浏览器验收；行程判官 60 pytest + 20 场景；年画审核切片 47 pytest；验收记录含失败→修复过程",
+      "gap": "所有结果都是测试通过数；个人贡献边界分散；缺真实质量指标"
+    },
+    {
+      "id": "landing",
+      "name": "AI 产品落地能力",
+      "short": "AI 落地",
+      "score": 3.0,
+      "target": 4.0,
+      "judge": "切片能力强，但停在 replay，没有真实模型/工具与用户试用",
+      "evidence": "六阶段状态机、幂等/乐观锁、事务回滚、预算上限、失败不伪装成功、明确非目标",
+      "gap": "未接真实 provider；无用户访谈；缺上线/灰度/回滚方案与成本数据"
+    },
+    {
+      "id": "methodology",
+      "name": "AI 产品方法论-判断力与趋势认知",
+      "short": "方法论",
+      "score": 2.5,
+      "target": 3.5,
+      "judge": "能讲评测/Harness 框架，但缺成文观点与竞品跟踪",
+      "evidence": "Q1/Q2/Q4 的结构化答题框架；区分事实/假设/待补证；体验与壁垒的初步判断",
+      "gap": "缺 3 篇方法 memo；缺 3 张产品观察卡；无趋势跟踪机制与反例分析"
+    },
+    {
+      "id": "eval",
+      "name": "数据评测与上线",
+      "short": "数据评测",
+      "score": 2.5,
+      "target": 4.0,
+      "judge": "指标定义和门禁设计不错，但没跑过一次完整评测",
+      "evidence": "年画：证据支持率/未决项/发布门禁；旅行：有效任务完成率/硬约束违规率/修复有效率/延迟成本；按作品分组防泄漏设计",
+      "gap": "无评测集 manifest 与评测报告；无安全评测集；无 badcase 回流；无离线-在线对齐表与线上数据"
+    },
+    {
+      "id": "roi",
+      "name": "商业价值与 ROI 经营思维",
+      "short": "商业 ROI",
+      "score": 1.5,
+      "target": 3.0,
+      "judge": "有预算/规则/利润优化底子，但没有成本与价值测算",
+      "evidence": "剧投台预算核对与 CPA/ROAS 口径；数学建模期望利润最大化（0-1 规划/鲁棒优化）",
+      "gap": "无单任务成本；无价值公式；无优先级框架；无商业闭环论证"
+    },
+    {
+      "id": "collab",
+      "name": "项目管理与跨团队协作",
+      "short": "项目管理",
+      "score": 2.5,
+      "target": 3.5,
+      "judge": "有规格驱动和独立评审，但都是个人+AI，缺真实协作案例",
+      "evidence": "proposal/design/specs/tasks/decision-memo/code-review；验收证据链；版本冲突与变更控制",
+      "gap": "无真实跨团队 STAR；缺协作 SOP；缺里程碑/风险登记；缺向上沟通"
+    },
+    {
+      "id": "vibe",
+      "name": "Vibe Coding 实战能力",
+      "short": "Vibe Coding",
+      "score": 3.0,
+      "target": 4.0,
+      "judge": "能借 AI 产出有测试的完整切片，缺现场可解释/可修改证据",
+      "evidence": "FastAPI/Pydantic/SQLite 切片 + pytest 60/47；Node 57 + Playwright 46；失败修复记录",
+      "gap": "缺 10 分钟复现与现场改需求演练；提交粒度粗；缺 AI 修改日志；需能当场解释关键逻辑"
+    }
+  ],
+  "roles": [
+    {
+      "id": "pm",
+      "name": "AI 产品经理",
+      "weights": {
+        "project": 0.2,
+        "landing": 0.2,
+        "methodology": 0.15,
+        "eval": 0.15,
+        "roi": 0.15,
+        "collab": 0.1,
+        "vibe": 0.05
+      }
+    },
+    {
+      "id": "aipm",
+      "name": "AI 项目经理",
+      "weights": {
+        "project": 0.15,
+        "landing": 0.15,
+        "methodology": 0.1,
+        "eval": 0.15,
+        "roi": 0.15,
+        "collab": 0.2,
+        "vibe": 0.1
+      }
+    }
+  ]
+}
