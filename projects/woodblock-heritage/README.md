@@ -50,6 +50,8 @@ python -m pytest
 
 覆盖：来源去重/元数据冲突、坏 base64/截断图片、坐标归一化、非法断言保留、重复 ID、客户端伪造批准被重置、审核幂等/版本冲突/并发只赢一个、结构问题不能靠理由关闭、发布门禁、驳回坏断言不阻断好断言、当前/历史快照、重启恢复、CSP/无内联脚本。
 
+回归门禁：PR / 周级定时触发 GitHub Actions，与冻结基线比对，退化阻断合并。实现见 [`evals/`](evals/README.md) 与 [workflow](../../.github/workflows/regression-eval.yml)；面试答法见 [追问补充 02](docs/interview-supplement-02-ci-regression.md)。这是软件契约回归，**不是**领域准确率评测。
+
 真实 HTTP（先启动服务）：
 
 ```powershell

@@ -1,0 +1,80 @@
+name: LLM Regression Eval
+
+# 四段式：触发 -> 环境固化 -> 执行评测 -> 门禁判定 + 通知兜底
+# 说明：本仓库是脱敏公开子集，当前门禁跑的是确定性本地回归（pytest + 金标准结构校验），
+#       不是领域准确率；等接了真实 Prompt/RAG/模型后再扩展 LLM-as-Judge。
+on:
+  pull_request:
+    paths:
+      - 'projects/woodblock-heritage/**'
+      - 'prompts/**'
+      - 'rag_pipeline/**'
+      - 'eval_datasets/**'
+      - 'model_config/**'
+      - '.github/workflows/regression-eval.yml'
+  schedule:
+    # 每周一 02:00 UTC（北京时间 10:00）兜底巡检：防底层模型悄悄升级造成的隐性退化
+    - cron: '0 2 * * 1'
+  workflow_dispatch:
+
+concurrency:
+  group: regression-eval-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  regression:
+    name: Regression gate (woodblock)
+    runs-on: ubuntu-latest
+    # Docker 固化环境：锁 Python 版本；依赖由 requirements-dev.txt 锁死到补丁版本
+    container:
+      image: python:3.11.9-slim-bookworm
+    env:
+      PYTEST_DISABLE_PLUGIN_AUTOLOAD: '1'
+      PYTHONHASHSEED: '0'
+    defaults:
+      run:
+        working-directory: projects/woodblock-heritage
+    steps:
+      # slim 镜像不带 git；actions/checkout 需要它，先装再拉取代码
+      - name: Install git
+        working-directory: .
+        run: apt-get update -qq && apt-get install -y -qq git
+
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install pinned dependencies
+        run: python -m pip install --no-cache-dir -r requirements-dev.txt
+
+      - name: Record environment
+        run: |
+          python -V
+          python -m pip freeze | grep -E '^(pytest|fastapi|pydantic|httpx|Pillow|uvicorn)==' || true
+
+      # 执行评测：脚本始终返回 0，保证失败时也能产出报告；门禁由下一步判定
+      - name: Run regression eval
+        run: python evals/run_eval.py
+
+      - name: Gate against frozen baseline
+        id: gate
+        run: python evals/check_baseline.py
+
+      - name: Upload report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: regression-report
+          path: projects/woodblock-heritage/evals/last_report.json
+          if-no-files-found: warn
+
+      # 可选通知：在仓库 Secrets 里配置 FEISHU_WEBHOOK（钉钉同理换 webhook 地址与 payload）
+      - name: Notify on failure
+        if: failure() && env.FEISHU_WEBHOOK != ''
+        env:
+          FEISHU_WEBHOOK: ${{ secrets.FEISHU_WEBHOOK }}
+        run: |
+          payload=$(printf '{"msg_type":"text","content":{"text":"[Regression Eval] %s %s FAILED"}}' "$GITHUB_REPOSITORY" "$GITHUB_REF")
+          curl -fsS -X POST -H 'Content-Type: application/json' -d "$payload" "$FEISHU_WEBHOOK"

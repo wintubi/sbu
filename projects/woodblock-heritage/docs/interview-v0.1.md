@@ -4,7 +4,7 @@
 
 后续交接与首版行为分别见 [AI 交接指南](../../AI-HANDOFF.md)和[首版规格草案](SPEC-DRAFT.md)。草案能力须经实现与验收后再更新为成果。
 
-面试追问补充材料：[补充 01 · Badcase 与三类评测集、回归退化处理](interview-supplement-01-eval-sets.md)
+面试追问补充材料：[补充 01 · Badcase 与三类评测集、回归退化处理](interview-supplement-01-eval-sets.md)；[补充 02 · 回归集接入 CI/CD 自动触发](interview-supplement-02-ci-regression.md)
 
 ## 1. 推荐定位
 

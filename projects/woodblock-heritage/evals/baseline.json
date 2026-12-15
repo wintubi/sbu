@@ -1,0 +1,26 @@
+{
+  "schema_version": "eval-baseline-v1",
+  "frozen_at": "2026-12-15",
+  "source": "python evals/run_eval.py on main; 47 pytest passed (see docs/ACCEPTANCE.md)",
+  "environment": {
+    "python": "3.11",
+    "pytest": "9.0.x",
+    "seed": "PYTHONHASHSEED=0 in CI"
+  },
+  "checks": {
+    "pytest": {
+      "status": "pass",
+      "passed": 47,
+      "failed": 0,
+      "errors": 0,
+      "total": 47,
+      "pass_rate": 1.0
+    },
+    "gold_schema": {
+      "status": "skip",
+      "reason": "public subset has no real gold claims.jsonl; structural validator exists but no data yet"
+    }
+  },
+  "boundary": "software-contract regression baseline only; no domain accuracy, no LLM-as-Judge, synthetic data",
+  "update_policy": "baseline changes require an explicit commit + review; CI never auto-updates it"
+}

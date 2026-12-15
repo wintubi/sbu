@@ -51,9 +51,9 @@
 | 一句话 | 面向年画编目与知识核验：把作品图、说明与证据绑定，经人工审核后发布为不可变知识快照。 |
 | 我的角色 | 历史研究阶段的路线探索（自述）；切片阶段的需求/规格确认与验收组织，AI 辅助实现。 |
 | 关键设计 | 三状态轴（validation / support / review）；不可变版本 v1→v2；幂等键 + expectedVersion；并发同版本只有一个成功；发布门禁（未审核、无证据、blocking issue 不发布）；许可策略 `synthetic-only` 等三档；CSP、非本地 Host 403。 |
-| 可核验证据 | 47 项 pytest、真实 HTTP 冒烟脚本、Chrome CDP 页面验收；`docs/ACCEPTANCE.md`。 |
+| 可核验证据 | 47 项 pytest、真实 HTTP 冒烟脚本、Chrome CDP 页面验收；`docs/ACCEPTANCE.md`；回归门禁 workflow + `evals/baseline.json`（47/47 冻结基线） |
 | 结果 | 本地审核切片验证通过，**合成数据，不代表年画领域效果**；历史研究的指标数字（如 Cypher 命中率 92%）待核对计算文件，暂不作结论。 |
-| 可被追问 | 为什么事实正确性与编目政策分开？为什么要未决项？规则流程与 Agent 怎么公平比较？评测怎么防泄漏？Badcase 怎么分四类、回归集怎么生长、老问题复发怎么办？（答法见 [interview-supplement-01](https://github.com/wintubi/sbu/blob/main/projects/woodblock-heritage/docs/interview-supplement-01-eval-sets.md)） |
+| 可被追问 | 为什么事实正确性与编目政策分开？为什么要未决项？规则流程与 Agent 怎么公平比较？评测怎么防泄漏？Badcase 怎么分四类、回归集怎么生长、老问题复发怎么办？（答法见 [补充 01](https://github.com/wintubi/sbu/blob/main/projects/woodblock-heritage/docs/interview-supplement-01-eval-sets.md)）；回归集怎么接 CI 自动触发、怎么卡门禁？（[补充 02](https://github.com/wintubi/sbu/blob/main/projects/woodblock-heritage/docs/interview-supplement-02-ci-regression.md)） |
 | 我的缺口 | 历史本体/词表/评测原始文件缺失；标注一致性未做；安全评测未做。 |
 
 ### 卡 4｜多 Agent 旅行助手（2026.1–2，学习原型）
