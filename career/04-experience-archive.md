@@ -53,7 +53,7 @@
 | 关键设计 | 三状态轴（validation / support / review）；不可变版本 v1→v2；幂等键 + expectedVersion；并发同版本只有一个成功；发布门禁（未审核、无证据、blocking issue 不发布）；许可策略 `synthetic-only` 等三档；CSP、非本地 Host 403。 |
 | 可核验证据 | 47 项 pytest、真实 HTTP 冒烟脚本、Chrome CDP 页面验收；`docs/ACCEPTANCE.md`。 |
 | 结果 | 本地审核切片验证通过，**合成数据，不代表年画领域效果**；历史研究的指标数字（如 Cypher 命中率 92%）待核对计算文件，暂不作结论。 |
-| 可被追问 | 为什么事实正确性与编目政策分开？为什么要未决项？规则流程与 Agent 怎么公平比较？评测怎么防泄漏？ |
+| 可被追问 | 为什么事实正确性与编目政策分开？为什么要未决项？规则流程与 Agent 怎么公平比较？评测怎么防泄漏？Badcase 怎么分四类、回归集怎么生长、老问题复发怎么办？（答法见 [interview-supplement-01](https://github.com/wintubi/sbu/blob/main/projects/woodblock-heritage/docs/interview-supplement-01-eval-sets.md)） |
 | 我的缺口 | 历史本体/词表/评测原始文件缺失；标注一致性未做；安全评测未做。 |
 
 ### 卡 4｜多 Agent 旅行助手（2026.1–2，学习原型）
